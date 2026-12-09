@@ -1,28 +1,43 @@
 import { useState, useEffect } from 'react';
 import { getAllCategories } from '../api';
 import CategoryLsit from '../components/CategoryList';
+import Preloader from '../components/Preloader';
 function Home()
 {
     const [catalog, setCatalog] = useState([]);
-    useEffect
+    getAllCategories().then
     (
-        () =>
+        (data) =>
         {
-            getAllCategories().then
-            (
-                (data) =>
-                {
-                    setCatalog(data.categories);
-                }   
-            )
-        },
-        []
+            setCatalog(data.categories);
+        }
     )
+    // useEffect
+    // (
+    //     () =>
+    //     {
+    //         getAllCategories().then
+    //         (
+    //             (data) =>
+    //             {
+    //                 setCatalog(data.categories);
+    //             }   
+    //         )
+    //     },
+    //     []
+    // )
 
     return (
         <div className="wrap">
             { /*<h1>Food router homepage</h1>*/}
-            <CategoryLsit catalog={{catalog}} />
+        {
+            catalog.length == 0
+            ?
+            <Preloader />
+            :
+            <CategoryLsit catalog={{ catalog }} />
+
+        }
         </div>
     )
 }
