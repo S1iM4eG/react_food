@@ -10,8 +10,7 @@ function MealList(props)
                     meal => 
                     {
                         {/* <Meal key={meal.idMeal} props={meal} /> */}
-                        return <Meal meal={meal} />
-                    }
+                        return <Meal {...meal} />                    }
                 )
             }
 
