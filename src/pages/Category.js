@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getFilteredCategory } from '../api';
 import MealList from '../components/MealList';
+import Preloader from '../components/Preloader';
 
 function Category()
 {
@@ -18,7 +19,10 @@ function Category()
     )
     return(
         <div className="wrap">
-            <MealList meal={meals} />
+            {
+                meals.length == 0 ? <Preloader /> :
+                <MealList meal={meals} />
+            }
         </div>
     )
 }
